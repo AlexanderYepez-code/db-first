@@ -1,0 +1,49 @@
+CREATE TABLE auto_usate (
+    id_auto INT PRIMARY KEY AUTO_INCREMENT,
+
+    Identificazione veicolo
+
+    targa VARCHAR(255) UNIQUE,
+    telaio VARCHAR(255) UNIQUE NOT NULL,
+    marca VARCHAR(255) NOT NULL,
+    modello VARCHAR(255) NOT NULL,
+    allestimento VARCHAR(255),
+    anno_immatricolazione YEAR NOT NULL,
+
+    -- Caratteristiche tecniche
+    alimentazione ENUM('Benzina','Diesel','GPL','Metano','Ibrida','Elettrica') NOT NULL,
+    cilindrata INT,
+    potenza_kw INT,
+    potenza_cv INT,
+    cambio ENUM('Manuale','Automatico','Semiautomatico'),
+    trazione ENUM('Anteriore','Posteriore','Integrale'),
+    classe_emissioni VARCHAR(10),
+    consumo_medio DECIMAL(4,2),
+
+    Stato del veicolo
+    chilometraggio INT NOT NULL,
+    colore VARCHAR(255),
+    numero_porte INT,
+    numero_posti INT,
+    condizioni ENUM('Ottime','Buone','Discrete','Da sistemare') NOT NULL,
+    incidentata BOOLEAN DEFAULT FALSE,
+
+    Dati commerciali
+    prezzo DECIMAL(10,2) NOT NULL,
+    iva_inclusa BOOLEAN DEFAULT TRUE,
+    data_acquisto DATE,
+    data_messa_in_vendita DATE NOT NULL,
+    stato_vendita ENUM('Disponibile','Opzionata','Venduta') DEFAULT 'Disponibile',
+
+    Garanzia
+    mesi_garanzia INT,
+
+
+    Media e note
+    descrizione TEXT,
+    note_interne TEXT,
+
+    Tracciamento
+    data_creazione TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    data_aggiornamento TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
